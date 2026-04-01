@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rohan BV — Engineer & Researcher</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #00ff88;
+    --cyan: #00e5ff;
+    --amber: #ffb300;
+    --purple: #c77dff;
+    --dim-green: #00aa55;
+    --dark: #020c06;
+    --darker: #010804;
+    --card: #041a0e;
+    --border: #0a3d1e;
+    --text: #c8f0d8;
+    --muted: #4a8a62;
+    --glow: 0 0 20px rgba(0,255,136,0.3);
+    --glow-strong: 0 0 40px rgba(0,255,136,0.5);
+    --glow-cyan: 0 0 20px rgba(0,229,255,0.3);
+    --glow-amber: 0 0 20px rgba(255,179,0,0.3);
+    --glow-purple: 0 0 20px rgba(199,125,255,0.3);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--darker); color: var(--text);
+    font-family: 'Rajdhani', sans-serif; font-size: 16px; line-height: 1.6; overflow-x: hidden;
+  }
+  body::before {
+    content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.07) 2px,rgba(0,0,0,0.07) 4px);
+    pointer-events: none; z-index: 9999;
+  }
+  body::after {
+    content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: linear-gradient(rgba(0,255,136,0.025) 1px,transparent 1px), linear-gradient(90deg,rgba(0,255,136,0.025) 1px,transparent 1px);
+    background-size: 50px 50px; pointer-events: none; z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(2,12,6,0.94); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border); padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between; height: 56px;
+  }
+  .nav-logo { font-family: 'Orbitron',monospace; font-weight: 900; font-size: 0.95rem; color: var(--green); letter-spacing: 0.15em; text-shadow: var(--glow); }
+  .nav-logo span { color: var(--cyan); }
+  nav ul { list-style: none; display: flex; gap: 1.6rem; }
+  nav ul a { font-family: 'Share Tech Mono',monospace; font-size: 0.74rem; color: var(--muted); text-decoration: none; letter-spacing: 0.1em; transition: color 0.2s; }
+  nav ul a::before { content: '> '; color: var(--border); transition: color 0.2s; }
+  nav ul a:hover, nav ul a.active-nav { color: var(--green); }
+  nav ul a:hover::before { color: var(--green); }
+
+  /* PROFILE BAR */
+  .profile-bar {
+    position: fixed; top: 56px; left: 0; right: 0; z-index: 999;
+    background: rgba(4,26,14,0.97); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; gap: 0; height: 44px;
+  }
+  .profile-label { font-family: 'Share Tech Mono',monospace; font-size: 0.7rem; color: var(--muted); letter-spacing: 0.12em; padding: 0 1.25rem; border-right: 1px solid var(--border); }
+  .profile-btn {
+    padding: 0 1.5rem; height: 100%; border: none; background: transparent;
+    font-family: 'Share Tech Mono',monospace; font-size: 0.7rem; letter-spacing: 0.12em;
+    cursor: pointer; transition: all 0.2s; border-right: 1px solid var(--border); position: relative;
+  }
+  .profile-btn::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; transform: scaleX(0); transition: transform 0.2s; }
+  .profile-btn[data-profile="qa"] { color: var(--green); }
+  .profile-btn[data-profile="qa"]::after { background: var(--green); }
+  .profile-btn[data-profile="qa"].active, .profile-btn[data-profile="qa"]:hover { background: rgba(0,255,136,0.06); }
+  .profile-btn[data-profile="qa"].active::after, .profile-btn[data-profile="qa"]:hover::after { transform: scaleX(1); }
+  .profile-btn[data-profile="data"] { color: var(--cyan); }
+  .profile-btn[data-profile="data"]::after { background: var(--cyan); }
+  .profile-btn[data-profile="data"].active, .profile-btn[data-profile="data"]:hover { background: rgba(0,229,255,0.06); }
+  .profile-btn[data-profile="data"].active::after, .profile-btn[data-profile="data"]:hover::after { transform: scaleX(1); }
+  .profile-btn[data-profile="genai"] { color: var(--purple); }
+  .profile-btn[data-profile="genai"]::after { background: var(--purple); }
+  .profile-btn[data-profile="genai"].active, .profile-btn[data-profile="genai"]:hover { background: rgba(199,125,255,0.06); }
+  .profile-btn[data-profile="genai"].active::after, .profile-btn[data-profile="genai"]:hover::after { transform: scaleX(1); }
+  .profile-btn[data-profile="research"] { color: var(--amber); border-right: none; }
+  .profile-btn[data-profile="research"]::after { background: var(--amber); }
+  .profile-btn[data-profile="research"].active, .profile-btn[data-profile="research"]:hover { background: rgba(255,179,0,0.06); }
+  .profile-btn[data-profile="research"].active::after, .profile-btn[data-profile="research"]:hover::after { transform: scaleX(1); }
+
+  /* HERO */
+  #hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; padding: 8rem 2rem 3rem; }
+  .hero-inner { max-width: 920px; width: 100%; }
+  .hero-tag { font-family: 'Share Tech Mono',monospace; font-size: 0.74rem; color: var(--dim-green); letter-spacing: 0.2em; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+  .hero-tag::before { content: ''; display: inline-block; width: 40px; height: 1px; background: var(--dim-green); }
+  h1 { font-family: 'Orbitron',monospace; font-size: clamp(2.4rem,7.5vw,5.2rem); font-weight: 900; line-height: 0.95; letter-spacing: -0.02em; margin-bottom: 1rem; }
+  h1 .name-first { color: var(--text); display: block; }
+  h1 .name-last { color: var(--green); text-shadow: var(--glow-strong); display: block; }
+
+  .role-badge { display: inline-flex; align-items: center; gap: 0.6rem; font-family: 'Share Tech Mono',monospace; font-size: 0.85rem; letter-spacing: 0.08em; padding: 0.4rem 1rem; border: 1px solid; margin: 1.5rem 0; transition: all 0.4s; }
+  .role-badge .dot { width: 7px; height: 7px; border-radius: 50%; animation: pulse 1.5s infinite; }
+  .role-badge.qa { border-color: rgba(0,255,136,0.4); color: var(--green); background: rgba(0,255,136,0.05); }
+  .role-badge.qa .dot { background: var(--green); box-shadow: var(--glow); }
+  .role-badge.data { border-color: rgba(0,229,255,0.4); color: var(--cyan); background: rgba(0,229,255,0.05); }
+  .role-badge.data .dot { background: var(--cyan); box-shadow: var(--glow-cyan); }
+  .role-badge.genai { border-color: rgba(199,125,255,0.4); color: var(--purple); background: rgba(199,125,255,0.05); }
+  .role-badge.genai .dot { background: var(--purple); box-shadow: var(--glow-purple); }
+  .role-badge.research { border-color: rgba(255,179,0,0.4); color: var(--amber); background: rgba(255,179,0,0.05); }
+  .role-badge.research .dot { background: var(--amber); box-shadow: var(--glow-amber); }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+
+  .hero-desc { max-width: 600px; font-size: 1.04rem; color: var(--muted); font-weight: 300; line-height: 1.75; margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.6s 0.3s forwards; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.6s 0.5s forwards; }
+
+  .btn { font-family: 'Share Tech Mono',monospace; font-size: 0.8rem; letter-spacing: 0.12em; text-decoration: none; padding: 0.75rem 1.75rem; border: 1px solid var(--green); color: var(--green); background: transparent; cursor: pointer; transition: all 0.25s; position: relative; overflow: hidden; }
+  .btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--green); transition: left 0.25s; z-index: -1; }
+  .btn:hover { color: var(--darker); }
+  .btn:hover::before { left: 0; }
+  .btn-ghost { border-color: var(--border); color: var(--muted); }
+  .btn-ghost::before { background: var(--muted); }
+
+  .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); opacity: 0; animation: fadeUp 0.6s 0.7s forwards; flex-wrap: wrap; }
+  .stat-num { font-family: 'Orbitron',monospace; font-size: 1.8rem; font-weight: 700; color: var(--green); text-shadow: var(--glow); display: block; }
+  .stat-label { font-family: 'Share Tech Mono',monospace; font-size: 0.66rem; color: var(--muted); letter-spacing: 0.1em; }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; padding: 5.5rem 2rem; max-width: 1120px; margin: 0 auto; }
+  .section-header { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 3.5rem; }
+  .section-num { font-family: 'Share Tech Mono',monospace; font-size: 0.7rem; color: var(--dim-green); letter-spacing: 0.15em; }
+  .section-title { font-family: 'Orbitron',monospace; font-size: 1.5rem; font-weight: 700; color: var(--text); letter-spacing: 0.05em; }
+  .section-line { flex: 1; height: 1px; background: linear-gradient(90deg,var(--border),transparent); }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text p { color: var(--text); font-size: 1.01rem; font-weight: 300; line-height: 1.8; margin-bottom: 1.2rem; }
+  .about-text p strong { color: var(--green); font-weight: 600; }
+  .terminal-box { background: var(--card); border: 1px solid var(--border); padding: 1.5rem; font-family: 'Share Tech Mono',monospace; font-size: 0.79rem; }
+  .terminal-box::before { content: '● ● ●'; display: block; color: var(--border); font-size: 0.6rem; letter-spacing: 0.3em; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+  .t-line { margin-bottom: 0.4rem; color: var(--muted); }
+  .t-key { color: var(--cyan); }
+  .t-val { color: var(--green); }
+  .t-comment { color: #1e4a2e; }
+  .t-url { color: var(--cyan); text-decoration: underline; }
+
+  /* PROFILE PANELS */
+  .profile-panel { display: none; }
+  .profile-panel.active { display: block; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(265px,1fr)); gap: 1.2rem; }
+  .skill-card { background: var(--card); border: 1px solid var(--border); padding: 1.4rem; transition: all 0.3s; position: relative; overflow: hidden; }
+  .skill-card::after { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; transform: scaleY(0); transform-origin: bottom; transition: transform 0.3s; }
+  .skill-card.green::after { background: var(--green); }
+  .skill-card.cyan::after { background: var(--cyan); }
+  .skill-card.purple::after { background: var(--purple); }
+  .skill-card.amber::after { background: var(--amber); }
+  .skill-card:hover { transform: translateY(-3px); }
+  .skill-card.green:hover { border-color: var(--dim-green); box-shadow: var(--glow); }
+  .skill-card.cyan:hover { border-color: rgba(0,229,255,0.4); box-shadow: var(--glow-cyan); }
+  .skill-card.purple:hover { border-color: rgba(199,125,255,0.4); box-shadow: var(--glow-purple); }
+  .skill-card.amber:hover { border-color: rgba(255,179,0,0.4); box-shadow: var(--glow-amber); }
+  .skill-card:hover::after { transform: scaleY(1); }
+  .skill-cat { font-family: 'Share Tech Mono',monospace; font-size: 0.67rem; letter-spacing: 0.15em; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+  .skill-cat::before { content: '//'; color: var(--border); }
+  .skill-card.green .skill-cat { color: var(--cyan); }
+  .skill-card.cyan .skill-cat { color: var(--cyan); }
+  .skill-card.purple .skill-cat { color: var(--purple); }
+  .skill-card.amber .skill-cat { color: var(--amber); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.65rem; }
+  .tag { font-family: 'Share Tech Mono',monospace; font-size: 0.68rem; padding: 0.2rem 0.55rem; border: 1px solid var(--border); color: var(--muted); letter-spacing: 0.03em; transition: all 0.2s; }
+  .skill-card:hover .tag { color: var(--text); }
+  .skill-card.green:hover .tag { border-color: rgba(0,255,136,0.2); }
+  .skill-card.cyan:hover .tag { border-color: rgba(0,229,255,0.2); }
+  .skill-card.purple:hover .tag { border-color: rgba(199,125,255,0.2); }
+  .skill-card.amber:hover .tag { border-color: rgba(255,179,0,0.2); }
+
+  /* EXPERIENCE */
+  .timeline { position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg,var(--green),var(--border)); }
+  .exp-item { padding-left: 2.5rem; margin-bottom: 3rem; position: relative; }
+  .exp-item::before { content: ''; position: absolute; left: -4px; top: 8px; width: 9px; height: 9px; background: var(--green); box-shadow: var(--glow); }
+  .exp-date { font-family: 'Share Tech Mono',monospace; font-size: 0.69rem; color: var(--dim-green); letter-spacing: 0.15em; margin-bottom: 0.3rem; }
+  .exp-role { font-family: 'Orbitron',monospace; font-size: 0.95rem; font-weight: 700; color: var(--text); letter-spacing: 0.05em; margin-bottom: 0.2rem; }
+  .exp-company { font-family: 'Share Tech Mono',monospace; font-size: 0.79rem; color: var(--cyan); margin-bottom: 1rem; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li { font-size: 0.94rem; color: var(--muted); font-weight: 300; line-height: 1.7; margin-bottom: 0.45rem; padding-left: 1.2rem; position: relative; }
+  .exp-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--dim-green); font-size: 0.66rem; top: 0.2rem; }
+  .exp-bullets li strong { color: var(--green); font-weight: 600; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(305px,1fr)); gap: 1.5rem; }
+  .proj-card { background: var(--card); border: 1px solid var(--border); padding: 2rem; transition: all 0.3s; position: relative; overflow: hidden; }
+  .proj-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+  .proj-card.green::before { background: linear-gradient(90deg,var(--green),var(--cyan)); }
+  .proj-card.cyan::before { background: linear-gradient(90deg,var(--cyan),var(--green)); }
+  .proj-card.purple::before { background: linear-gradient(90deg,var(--purple),var(--cyan)); }
+  .proj-card.amber::before { background: linear-gradient(90deg,var(--amber),var(--green)); }
+  .proj-card:hover { transform: translateY(-4px); }
+  .proj-card.green:hover { border-color: var(--dim-green); box-shadow: 0 8px 40px rgba(0,255,136,0.1); }
+  .proj-card.cyan:hover { border-color: rgba(0,229,255,0.4); box-shadow: 0 8px 40px rgba(0,229,255,0.1); }
+  .proj-card.purple:hover { border-color: rgba(199,125,255,0.4); box-shadow: 0 8px 40px rgba(199,125,255,0.1); }
+  .proj-card.amber:hover { border-color: rgba(255,179,0,0.4); box-shadow: 0 8px 40px rgba(255,179,0,0.1); }
+  .proj-card:hover::before { transform: scaleX(1); }
+  .proj-num { font-family: 'Orbitron',monospace; font-size: 2.8rem; font-weight: 900; color: var(--border); line-height: 1; margin-bottom: 1.2rem; transition: color 0.3s; }
+  .proj-card:hover .proj-num { color: rgba(0,255,136,0.07); }
+  .proj-title { font-family: 'Orbitron',monospace; font-size: 0.93rem; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 0.35rem; }
+  .proj-card.green .proj-title { color: var(--green); }
+  .proj-card.cyan .proj-title { color: var(--cyan); }
+  .proj-card.purple .proj-title { color: var(--purple); }
+  .proj-card.amber .proj-title { color: var(--amber); }
+  .proj-stack { font-family: 'Share Tech Mono',monospace; font-size: 0.67rem; color: var(--cyan); letter-spacing: 0.1em; margin-bottom: 1rem; }
+  .proj-desc { font-size: 0.92rem; color: var(--muted); font-weight: 300; line-height: 1.7; }
+  .proj-highlights { margin-top: 1rem; list-style: none; }
+  .proj-highlights li { font-size: 0.84rem; color: var(--muted); padding-left: 1rem; position: relative; margin-bottom: 0.3rem; }
+  .proj-highlights li::before { content: '→'; position: absolute; left: 0; color: var(--dim-green); font-size: 0.7rem; }
+  .proj-badge { display: inline-block; margin-top: 1.1rem; font-family: 'Share Tech Mono',monospace; font-size: 0.63rem; letter-spacing: 0.12em; padding: 0.2rem 0.6rem; border: 1px solid; }
+  .proj-badge.research { border-color: rgba(255,179,0,0.4); color: var(--amber); background: rgba(255,179,0,0.06); }
+  .proj-badge.live { border-color: rgba(0,255,136,0.4); color: var(--green); background: rgba(0,255,136,0.06); }
+  .proj-badge.blue { border-color: rgba(0,229,255,0.4); color: var(--cyan); background: rgba(0,229,255,0.06); }
+  .proj-badge.purple-b { border-color: rgba(199,125,255,0.4); color: var(--purple); background: rgba(199,125,255,0.06); }
+
+  /* RESEARCH */
+  .research-card { background: var(--card); border: 1px solid rgba(255,179,0,0.25); padding: 2.5rem; position: relative; overflow: hidden; transition: all 0.3s; }
+  .research-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg,var(--amber),var(--green),transparent); }
+  .research-card:hover { box-shadow: 0 8px 40px rgba(255,179,0,0.12); border-color: rgba(255,179,0,0.45); }
+  .research-label { font-family: 'Share Tech Mono',monospace; font-size: 0.67rem; color: var(--amber); letter-spacing: 0.2em; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+  .research-label::before { content: '◈'; }
+  .research-title { font-family: 'Orbitron',monospace; font-size: 1.2rem; font-weight: 700; color: var(--text); line-height: 1.35; margin-bottom: 1rem; }
+  .research-title span { color: var(--amber); }
+  .research-meta { display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 1.5rem; font-family: 'Share Tech Mono',monospace; font-size: 0.72rem; }
+  .research-meta-item { color: var(--muted); }
+  .research-meta-item span { color: var(--cyan); }
+  .research-abstract { font-size: 0.96rem; color: var(--muted); font-weight: 300; line-height: 1.75; border-left: 2px solid rgba(255,179,0,0.3); padding-left: 1.25rem; margin: 1.5rem 0; }
+  .research-findings { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 1.5rem; }
+  .finding-box { background: rgba(255,179,0,0.04); border: 1px solid rgba(255,179,0,0.12); padding: 1rem; text-align: center; }
+  .finding-num { font-family: 'Orbitron',monospace; font-size: 1.4rem; font-weight: 700; color: var(--amber); display: block; margin-bottom: 0.3rem; }
+  .finding-label { font-family: 'Share Tech Mono',monospace; font-size: 0.62rem; color: var(--muted); letter-spacing: 0.07em; }
+  .research-authors { margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; font-family: 'Share Tech Mono',monospace; font-size: 0.72rem; color: var(--muted); }
+  .author-chip { padding: 0.25rem 0.75rem; border: 1px solid var(--border); color: var(--muted); }
+  .author-chip.me { border-color: rgba(255,179,0,0.4); color: var(--amber); }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-text h3 { font-family: 'Orbitron',monospace; font-size: 1.9rem; font-weight: 900; color: var(--text); line-height: 1.2; margin-bottom: 1rem; }
+  .contact-text h3 span { color: var(--green); text-shadow: var(--glow); }
+  .contact-text p { font-size: 1rem; color: var(--muted); font-weight: 300; line-height: 1.7; margin-bottom: 2rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 0.8rem; }
+  .contact-link { display: flex; align-items: center; gap: 1rem; font-family: 'Share Tech Mono',monospace; font-size: 0.79rem; color: var(--muted); text-decoration: none; padding: 0.7rem 1rem; border: 1px solid var(--border); background: var(--card); transition: all 0.25s; letter-spacing: 0.05em; }
+  .contact-link:hover { border-color: var(--green); color: var(--green); box-shadow: var(--glow); background: rgba(0,255,136,0.03); }
+  .contact-link.linkedin:hover { border-color: var(--cyan); color: var(--cyan); box-shadow: var(--glow-cyan); background: rgba(0,229,255,0.03); }
+  .contact-link-icon { font-size: 0.95rem; width: 22px; text-align: center; font-style: normal; }
+  .contact-form-side { background: var(--card); border: 1px solid var(--border); padding: 2rem; }
+  .form-group { margin-bottom: 1.15rem; }
+  .form-label { display: block; font-family: 'Share Tech Mono',monospace; font-size: 0.68rem; color: var(--dim-green); letter-spacing: 0.15em; margin-bottom: 0.38rem; }
+  .form-input { width: 100%; background: var(--darker); border: 1px solid var(--border); color: var(--text); font-family: 'Share Tech Mono',monospace; font-size: 0.8rem; padding: 0.62rem 0.82rem; outline: none; transition: border-color 0.2s; }
+  .form-input:focus { border-color: var(--green); }
+  .form-input::placeholder { color: #1a3d24; }
+  textarea.form-input { resize: vertical; min-height: 90px; }
+
+  /* FOOTER */
+  footer { position: relative; z-index: 1; border-top: 1px solid var(--border); padding: 2rem; text-align: center; font-family: 'Share Tech Mono',monospace; font-size: 0.69rem; color: var(--muted); letter-spacing: 0.1em; }
+  footer span { color: var(--green); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  .cursor { display: inline-block; width: 9px; height: 1em; background: var(--green); vertical-align: middle; animation: blink 1s step-end infinite; box-shadow: var(--glow); margin-left: 4px; }
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.6s ease,transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media(max-width:768px) {
+    .about-grid,.contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .research-findings { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    nav ul { gap: 0.8rem; }
+    nav ul a { font-size: 0.65rem; }
+    .profile-label { display: none; }
+    h1 { font-size: clamp(2rem,10vw,3.5rem); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">RBV<span>_</span></div>
+  <ul>
+    <li><a href="#about">ABOUT</a></li>
+    <li><a href="#skills">SKILLS</a></li>
+    <li><a href="#experience">EXP</a></li>
+    <li><a href="#projects">PROJECTS</a></li>
+    <li><a href="#research">RESEARCH</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+  </ul>
+</nav>
+
+<div class="profile-bar">
+  <span class="profile-label">VIEWING_AS //</span>
+  <button class="profile-btn active" data-profile="qa">QA ENGINEER</button>
+  <button class="profile-btn" data-profile="data">DATA ENGINEER</button>
+  <button class="profile-btn" data-profile="genai">GEN AI</button>
+  <button class="profile-btn" data-profile="research">RESEARCHER</button>
+</div>
+
+<div id="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">PORTFOLIO_v2.0 // MULTI-PROFILE INIT</div>
+    <h1>
+      <span class="name-first">ROHAN</span>
+      <span class="name-last">BV<span class="cursor"></span></span>
+    </h1>
+    <div class="role-badge qa" id="role-badge">
+      <span class="dot"></span>
+      <span id="role-text">QA Automation Engineer</span>
+    </div>
+    <p class="hero-desc" id="hero-desc">Building robust test automation frameworks, scalable API test suites, and CI/CD-integrated pipelines that catch bugs before they ship. Proficient in Python, TypeScript, and Playwright.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn">VIEW PROJECTS</a>
+      <a href="#contact" class="btn btn-ghost">GET IN TOUCH</a>
+    </div>
+    <div class="hero-stats">
+      <div><span class="stat-num">30%</span><span class="stat-label">REGRESSION CYCLE REDUCTION</span></div>
+      <div><span class="stat-num">4+</span><span class="stat-label">PROJECTS SHIPPED</span></div>
+      <div><span class="stat-num">1</span><span class="stat-label">PUBLISHED RESEARCH PAPER</span></div>
+      <div><span class="stat-num">7.48</span><span class="stat-label">GPA / 10 · BMSCE</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">ABOUT</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm a <strong>Information Science Engineer</strong> from BMSCE Bengaluru — a builder who's worked across QA automation, data engineering, GenAI pipelines, and published academic research in quantum cryptography.</p>
+      <p>My experience spans <strong>Python and TypeScript test automation</strong> at Curriculum Associates (edtech), where I cut regression cycles by 30%, and <strong>ML-backed data pipelines &amp; Power BI dashboards</strong> at Rooman Technologies.</p>
+      <p>I'm fluent in <strong>RESTful API design, ETL pipelines, SQL optimization, and CI/CD integration</strong> — and actively exploring <strong>RAG pipelines, LLM integration, and prompt engineering</strong> for GenAI-era applications.</p>
+      <p>Use the <strong>profile switcher above</strong> to view my background framed for the role you're hiring for.</p>
+    </div>
+    <div class="terminal-box reveal">
+      <div class="t-line"><span class="t-comment">// rohan.profile.json</span></div>
+      <div class="t-line"><span class="t-key">name</span>: <span class="t-val">"Rohan BV"</span></div>
+      <div class="t-line"><span class="t-key">degree</span>: <span class="t-val">"B.E. Information Science"</span></div>
+      <div class="t-line"><span class="t-key">university</span>: <span class="t-val">"BMSCE, Bengaluru"</span></div>
+      <div class="t-line"><span class="t-key">gpa</span>: <span class="t-val">7.48 / 10 · 2025</span></div>
+      <br>
+      <div class="t-line"><span class="t-comment">// contact</span></div>
+      <div class="t-line"><span class="t-key">email</span>: <span class="t-val">"bvrohan1@gmail.com"</span></div>
+      <div class="t-line"><span class="t-key">phone</span>: <span class="t-val">"+91-9901350419"</span></div>
+      <div class="t-line"><span class="t-key">location</span>: <span class="t-val">"Bengaluru, KA, IN"</span></div>
+      <div class="t-line"><span class="t-key">linkedin</span>: <a href="https://www.linkedin.com/in/rohan-bv-0a1851242/" target="_blank" class="t-url">rohan-bv-0a1851242</a></div>
+      <br>
+      <div class="t-line"><span class="t-comment">// roles</span></div>
+      <div class="t-line"><span class="t-key">profiles</span>: <span class="t-val">["QA", "Data Eng", "GenAI", "Research"]</span></div>
+      <div class="t-line"><span class="t-key">open_to_work</span>: <span class="t-val">true</span></div>
+      <div class="t-line"><span class="t-key">cert</span>: <span class="t-val">"Google Digital Marketing (2023)"</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">SKILLS</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="profile-panel active" id="skills-qa">
+    <div class="skills-grid">
+      <div class="skill-card green reveal"><div class="skill-cat">TEST AUTOMATION</div><div class="skill-tags"><span class="tag">Playwright</span><span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">Page Object Model</span><span class="tag">E2E Testing</span><span class="tag">UI Automation</span></div></div>
+      <div class="skill-card green reveal"><div class="skill-cat">API &amp; BACKEND TESTING</div><div class="skill-tags"><span class="tag">RESTful APIs</span><span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">Integration Testing</span><span class="tag">Backend Validation</span></div></div>
+      <div class="skill-card cyan reveal"><div class="skill-cat">CI/CD &amp; DEVOPS</div><div class="skill-tags"><span class="tag">Jenkins</span><span class="tag">Parallel Execution</span><span class="tag">Git</span><span class="tag">Docker</span><span class="tag">Automated Pipelines</span></div></div>
+      <div class="skill-card cyan reveal"><div class="skill-cat">DATABASES &amp; DATA TESTING</div><div class="skill-tags"><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">SQL Optimization</span><span class="tag">Data Integrity Testing</span></div></div>
+      <div class="skill-card green reveal"><div class="skill-cat">TOOLS &amp; PROCESS</div><div class="skill-tags"><span class="tag">JIRA</span><span class="tag">Defect Tracking</span><span class="tag">Agile/Scrum</span><span class="tag">Test Case Management</span></div></div>
+      <div class="skill-card cyan reveal"><div class="skill-cat">LANGUAGES</div><div class="skill-tags"><span class="tag">Python (Advanced)</span><span class="tag">TypeScript</span><span class="tag">SQL</span><span class="tag">JavaScript</span></div></div>
+    </div>
+  </div>
+  <div class="profile-panel" id="skills-data">
+    <div class="skills-grid">
+      <div class="skill-card cyan reveal"><div class="skill-cat">DATA ENGINEERING</div><div class="skill-tags"><span class="tag">ETL Pipelines</span><span class="tag">Data Extraction</span><span class="tag">Data Modeling</span><span class="tag">Preprocessing</span><span class="tag">Pipeline Automation</span></div></div>
+      <div class="skill-card cyan reveal"><div class="skill-cat">DATABASES</div><div class="skill-tags"><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">SQLite</span><span class="tag">Query Optimization</span><span class="tag">DBMS Concepts</span></div></div>
+      <div class="skill-card green reveal"><div class="skill-cat">CLOUD &amp; BIG DATA</div><div class="skill-tags"><span class="tag">Google Cloud Platform</span><span class="tag">AWS</span><span class="tag">BigQuery</span><span class="tag">Apache Spark</span><span class="tag">Cloud Computing</span></div></div>
+      <div class="skill-card cyan reveal"><div class="skill-cat">ANALYTICS &amp; ML</div><div class="skill-tags"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Scikit-learn</span><span class="tag">Power BI</span><span class="tag">Data Visualization</span></div></div>
+      <div class="skill-card green reveal"><div class="skill-cat">PROGRAMMING</div><div class="skill-tags"><span class="tag">Python (Advanced)</span><span class="tag">SQL</span><span class="tag">TypeScript</span><span class="tag">Scala</span><span class="tag">Java</span></div></div>
+      <div class="skill-card cyan reveal"><div class="skill-cat">TOOLS</div><div class="skill-tags"><span class="tag">Jenkins CI/CD</span><span class="tag">Git</span><span class="tag">Docker</span><span class="tag">JIRA</span><span class="tag">Android Studio</span></div></div>
+    </div>
+  </div>
+  <div class="profile-panel" id="skills-genai">
+    <div class="skills-grid">
+      <div class="skill-card purple reveal"><div class="skill-cat">GEN AI &amp; LLM</div><div class="skill-tags"><span class="tag">Prompt Engineering</span><span class="tag">LLM Integration</span><span class="tag">RAG Pipelines</span><span class="tag">Vector Databases</span></div></div>
+      <div class="skill-card purple reveal"><div class="skill-cat">ML &amp; DATA</div><div class="skill-tags"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Scikit-learn</span><span class="tag">Feature Engineering</span><span class="tag">Data Preprocessing</span></div></div>
+      <div class="skill-card cyan reveal"><div class="skill-cat">API &amp; BACKEND</div><div class="skill-tags"><span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">RESTful APIs</span><span class="tag">Backend Integration</span></div></div>
+      <div class="skill-card purple reveal"><div class="skill-cat">CLOUD &amp; DEVOPS</div><div class="skill-tags"><span class="tag">GCP</span><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">Jenkins CI/CD</span><span class="tag">Cloud Deployment</span></div></div>
+      <div class="skill-card cyan reveal"><div class="skill-cat">DATABASES</div><div class="skill-tags"><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">SQL Optimization</span></div></div>
+      <div class="skill-card purple reveal"><div class="skill-cat">LANGUAGES</div><div class="skill-tags"><span class="tag">Python (Advanced)</span><span class="tag">SQL</span><span class="tag">TypeScript</span><span class="tag">Scala</span></div></div>
+    </div>
+  </div>
+  <div class="profile-panel" id="skills-research">
+    <div class="skills-grid">
+      <div class="skill-card amber reveal"><div class="skill-cat">RESEARCH AREAS</div><div class="skill-tags"><span class="tag">Quantum Cryptography</span><span class="tag">QKD Protocols</span><span class="tag">BB84 Protocol</span><span class="tag">Security Analysis</span></div></div>
+      <div class="skill-card amber reveal"><div class="skill-cat">SIMULATION &amp; COMPUTING</div><div class="skill-tags"><span class="tag">Python Simulation</span><span class="tag">NumPy</span><span class="tag">CuPy (GPU)</span><span class="tag">NVIDIA A100</span><span class="tag">CUDA Kernels</span></div></div>
+      <div class="skill-card cyan reveal"><div class="skill-cat">DATA ANALYSIS</div><div class="skill-tags"><span class="tag">Statistical Analysis</span><span class="tag">QBER Evaluation</span><span class="tag">Matplotlib</span><span class="tag">Experimental Design</span></div></div>
+      <div class="skill-card amber reveal"><div class="skill-cat">ENGINEERING</div><div class="skill-tags"><span class="tag">Python (Advanced)</span><span class="tag">SHA-256</span><span class="tag">Complex Number Math</span><span class="tag">Algorithm Design</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">EXPERIENCE</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+
+    <div class="exp-item reveal">
+      <div class="exp-date">JUL 2024 — JAN 2025</div>
+      <div class="exp-role">QA AUTOMATION ENGINEER INTERN</div>
+      <div class="exp-company">Curriculum Associates, LLC · Bengaluru, India</div>
+      <div class="profile-panel active exp-bullets-wrap" id="exp1-qa">
+        <ul class="exp-bullets">
+          <li>Built comprehensive test automation framework using <strong>Python &amp; TypeScript with Playwright</strong>, implementing Page Object Model for scalable UI automation.</li>
+          <li>Designed and executed <strong>API test suites</strong> validating REST endpoints, data integrity, and system integrations across full-stack applications.</li>
+          <li>Integrated tests with <strong>Jenkins CI/CD</strong>, enabling parallel execution and reducing regression testing cycle time by <strong>30%</strong>.</li>
+          <li>Debugged complex asynchronous code; implemented robust error handling, retry mechanisms, and stability improvements for production-grade automation.</li>
+          <li>Collaborated cross-functionally with devs, PMs, and DevOps; tracked defects in JIRA; participated in agile ceremonies.</li>
+        </ul>
+      </div>
+      <div class="profile-panel exp-bullets-wrap" id="exp1-data">
+        <ul class="exp-bullets">
+          <li>Designed scalable <strong>test data pipelines</strong> using Python and TypeScript validating complex data flows across UI and backend systems.</li>
+          <li>Optimized <strong>SQL queries and database validation</strong> workflows ensuring data integrity across system integrations.</li>
+          <li>Integrated automated pipelines with <strong>Jenkins CI/CD</strong> enabling parallel execution — cutting regression cycles by 30%.</li>
+          <li>Built modular, reusable <strong>POM architecture</strong> applicable to ETL pipeline validation and data quality testing frameworks.</li>
+        </ul>
+      </div>
+      <div class="profile-panel exp-bullets-wrap" id="exp1-genai">
+        <ul class="exp-bullets">
+          <li>Developed scalable automation framework with <strong>modular Python architecture</strong> — patterns directly applicable to GenAI system pipeline development.</li>
+          <li>Built robust <strong>async code handling, retry strategies, and error management</strong> — transferable to building reliable LLM-powered production applications.</li>
+          <li>Designed and tested <strong>REST API integrations</strong> across backend systems, foundational for building and testing LLM API pipelines.</li>
+          <li>Reduced regression cycle by <strong>30% via Jenkins CI/CD</strong> — experience in automating deployment of ML/AI workflows.</li>
+        </ul>
+      </div>
+      <div class="profile-panel exp-bullets-wrap" id="exp1-research">
+        <ul class="exp-bullets">
+          <li>Built production-grade <strong>Python automation frameworks</strong> with rigorous error handling, retry logic, and statistical measurement — skills applied in QKD simulation.</li>
+          <li>Implemented comprehensive <strong>data validation and integrity testing</strong> across distributed systems, paralleling experimental verification in research.</li>
+          <li>Structured and documented complex system behaviour from PRDs — paralleling <strong>literature review and experimental methodology</strong> in published research.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">MAR 2025 — MAY 2025</div>
+      <div class="exp-role">DATA ANALYTICS INTERN</div>
+      <div class="exp-company">Rooman Technologies · Bengaluru, India</div>
+      <div class="profile-panel active exp-bullets-wrap" id="exp2-qa">
+        <ul class="exp-bullets">
+          <li>Built automated <strong>data extraction and validation pipelines</strong> using Python and SQL with comprehensive data quality checks.</li>
+          <li>Developed preprocessing and transformation scripts with extensive <strong>error handling</strong> ensuring data integrity across ML workflows.</li>
+          <li>Created automated testing scripts for data pipelines — validating accuracy, completeness, and consistency across multiple data sources.</li>
+        </ul>
+      </div>
+      <div class="profile-panel exp-bullets-wrap" id="exp2-data">
+        <ul class="exp-bullets">
+          <li>Optimized <strong>MySQL queries</strong> for efficient data extraction, preprocessing, and validation to support machine learning pipelines.</li>
+          <li>Developed <strong>predictive models</strong> using Python (Pandas, NumPy, Scikit-learn) — regression and classification on healthcare datasets.</li>
+          <li>Built interactive <strong>Power BI dashboards</strong> to visualize healthcare data, delivering real-time insights for data-driven decision making.</li>
+          <li>Implemented comprehensive <strong>data validation and quality checks</strong> to ensure pipeline reliability.</li>
+        </ul>
+      </div>
+      <div class="profile-panel exp-bullets-wrap" id="exp2-genai">
+        <ul class="exp-bullets">
+          <li>Built data extraction and preprocessing pipelines using Python and SQL — skills applicable to <strong>RAG data ingestion and embedding creation</strong> workflows.</li>
+          <li>Developed ML models with focus on <strong>feature engineering and model evaluation</strong> — transferable to GenAI application development.</li>
+          <li>Implemented comprehensive <strong>data validation for ML pipelines</strong> — essential discipline for production GenAI system reliability.</li>
+          <li>Built <strong>Power BI dashboards</strong> for healthcare data — relevant to AI-driven analytics and reporting tools.</li>
+        </ul>
+      </div>
+      <div class="profile-panel exp-bullets-wrap" id="exp2-research">
+        <ul class="exp-bullets">
+          <li>Conducted structured <strong>data analysis and statistical evaluation</strong> of healthcare datasets using Python (Pandas, NumPy, Scikit-learn).</li>
+          <li>Applied rigorous <strong>data quality methodology</strong> — validation, completeness checks, and consistency analysis across multiple data sources.</li>
+          <li>Visualized analysis outputs via <strong>Power BI dashboards</strong>, paralleling the experimental result visualization in published research.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <span class="section-num">04</span>
+    <h2 class="section-title">PROJECTS</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+    <div class="proj-card green reveal">
+      <div class="proj-num">01</div>
+      <div class="proj-title">ATHISHAYA</div>
+      <div class="proj-stack">FULL STACK · REST APIS · MYSQL · HTML/CSS/JS</div>
+      <p class="proj-desc">Full-stack food donation platform connecting donors and recipients, reducing food wastage through efficient surplus distribution workflows.</p>
+      <ul class="proj-highlights">
+        <li>Built and tested backend REST APIs for donor-recipient matching</li>
+        <li>Designed and validated MySQL schema with query optimization</li>
+        <li>Automated E2E testing — auth flows, data validation, integrations</li>
+      </ul>
+      <span class="proj-badge live">FULL STACK</span>
+    </div>
+    <div class="proj-card cyan reveal">
+      <div class="proj-num">02</div>
+      <div class="proj-title">CRICKET STATS SCRAPER</div>
+      <div class="proj-stack">PYTHON · WEB SCRAPING · ETL · DATA PROCESSING</div>
+      <p class="proj-desc">Automated data extraction pipeline scraping cricket statistics from multiple online sources with cleaning, transformation, and structured insight generation.</p>
+      <ul class="proj-highlights">
+        <li>Retry logic and robust error handling for reliable extraction</li>
+        <li>ETL pipeline: extraction → cleaning → transformation → output</li>
+        <li>Modular architecture for multi-source extensibility</li>
+      </ul>
+      <span class="proj-badge blue">DATA PIPELINE</span>
+    </div>
+    <div class="proj-card purple reveal">
+      <div class="proj-num">03</div>
+      <div class="proj-title">SURVEY APPLICATION</div>
+      <div class="proj-stack">ANDROID · KOTLIN · XML · SQLITE</div>
+      <p class="proj-desc">Android application collecting structured user feedback on software updates with local SQLite storage for offline-first data collection and sync.</p>
+      <ul class="proj-highlights">
+        <li>Offline-first SQLite data storage and synchronization</li>
+        <li>Intuitive UI flows for accurate structured data collection</li>
+        <li>Designed for software performance feedback workflows</li>
+      </ul>
+      <span class="proj-badge purple-b">MOBILE APP</span>
+    </div>
+    <div class="proj-card amber reveal">
+      <div class="proj-num">04</div>
+      <div class="proj-title">QKD BB84 SIMULATION</div>
+      <div class="proj-stack">PYTHON · QUANTUM CRYPTOGRAPHY · NUMPY · CUPY · GPU</div>
+      <p class="proj-desc">Published research: Python simulation of the BB84 Quantum Key Distribution protocol analyzing security under realistic noise and eavesdropping scenarios.</p>
+      <ul class="proj-highlights">
+        <li>Modeled quantum state prep, noise channels &amp; eavesdropping attacks</li>
+        <li>Evaluated QBER vs noise level and key success vs eavesdropper strength</li>
+        <li>GPU acceleration via CuPy achieving 10–50× CPU speedup on NVIDIA A100</li>
+      </ul>
+      <span class="proj-badge research">PUBLISHED PAPER</span>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-header reveal">
+    <span class="section-num">05</span>
+    <h2 class="section-title">RESEARCH</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="research-card reveal">
+    <div class="research-label">PUBLISHED PAPER · BMSCE 2025</div>
+    <div class="research-title">Quantum Key Distribution <span>Simulation &amp; Analysis</span></div>
+    <div class="research-meta">
+      <div class="research-meta-item">PROTOCOL: <span>BB84 (Bennett &amp; Brassard, 1984)</span></div>
+      <div class="research-meta-item">LANGUAGE: <span>Python / CuPy</span></div>
+      <div class="research-meta-item">ACCELERATION: <span>NVIDIA A100 GPU</span></div>
+      <div class="research-meta-item">FIELD: <span>Quantum Cryptography / Security</span></div>
+    </div>
+    <div class="research-abstract">
+      The rise of quantum computing threatens cybersecurity infrastructures reliant on classical cryptographic algorithms like RSA and ECC. This paper presents a Python-based simulation of the BB84 QKD protocol to analyze its performance under realistic conditions — modeling quantum state preparation, transmission through noisy channels, measurement, key sifting, error estimation, and eavesdropping attacks. Results evaluate the impact of varying channel noise levels and eavesdropping strengths on the Quantum Bit Error Rate (QBER) and final shared key success rate, affirming QKD's inherent security properties.
+    </div>
+    <div class="research-findings">
+      <div class="finding-box">
+        <span class="finding-num">QBER</span>
+        <span class="finding-label">SCALES WITH CHANNEL NOISE — VALIDATES THEORETICAL PREDICTION</span>
+      </div>
+      <div class="finding-box">
+        <span class="finding-num">~50%</span>
+        <span class="finding-label">BASIS MATCH RATE — ALIGNED WITH BB84 THEORETICAL PREDICTION</span>
+      </div>
+      <div class="finding-box">
+        <span class="finding-num">50×</span>
+        <span class="finding-label">GPU SPEEDUP ACHIEVED ON NVIDIA A100 VIA CUPY ACCELERATION</span>
+      </div>
+    </div>
+    <div class="research-authors">
+      <span>AUTHORS:</span>
+      <span class="author-chip me">Rohan BV ✦</span>
+      <span class="author-chip">Shashank N</span>
+      <span class="author-chip">Shamith Jain BK</span>
+      <span style="font-size:0.64rem;color:var(--muted);margin-left:0.25rem;">· BMSCE, Bengaluru</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <span class="section-num">06</span>
+    <h2 class="section-title">CONTACT</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-text reveal">
+      <h3>LET'S BUILD SOMETHING <span>GREAT.</span></h3>
+      <p>Open to QA Engineer, Data Engineer, GenAI/ML, SDET, and Research roles. I move fast, document well, and care deeply about quality at every layer of the stack.</p>
+      <div class="contact-links">
+        <a href="mailto:bvrohan1@gmail.com" class="contact-link">
+          <i class="contact-link-icon">✉</i>
+          bvrohan1@gmail.com
+        </a>
+        <a href="tel:+919901350419" class="contact-link">
+          <i class="contact-link-icon">✆</i>
+          +91-9901350419
+        </a>
+        <a href="https://www.linkedin.com/in/rohan-bv-0a1851242/" target="_blank" class="contact-link linkedin">
+          <i class="contact-link-icon" style="font-family:'Orbitron',monospace;font-size:0.7rem;font-style:normal;">in</i>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+    <div class="contact-form-side reveal">
+      <div class="form-group">
+        <label class="form-label">YOUR_NAME</label>
+        <input type="text" class="form-input" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">YOUR_EMAIL</label>
+        <input type="email" class="form-input" placeholder="your@company.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">ROLE_TYPE</label>
+        <select class="form-input" style="cursor:pointer;background:#010804;">
+          <option value="" disabled selected style="background:#010804;">Select role type...</option>
+          <option style="background:#041a0e;">QA / Test Automation</option>
+          <option style="background:#041a0e;">Data Engineering</option>
+          <option style="background:#041a0e;">GenAI / LLM</option>
+          <option style="background:#041a0e;">Research / Academic</option>
+          <option style="background:#041a0e;">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">MESSAGE</label>
+        <textarea class="form-input" placeholder="Tell me about the opportunity..."></textarea>
+      </div>
+      <button class="btn" style="width:100%;cursor:pointer;" onclick="this.textContent='MESSAGE_SENT ✓';this.style.background='rgba(0,255,136,0.1)';setTimeout(()=>{this.textContent='SEND_MESSAGE()';this.style.background=''},3000)">SEND_MESSAGE()</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>ROHAN BV</span> · BENGALURU · QA · DATA ENGINEERING · GEN AI · RESEARCH · 2025
+</footer>
+
+<script>
+  // PROFILE SWITCHER
+  const profileData = {
+    qa: { badge:'qa', role:'QA Automation Engineer', desc:'Building robust test automation frameworks, scalable API test suites, and CI/CD-integrated pipelines that catch bugs before they ship. Proficient in Python, TypeScript, and Playwright.' },
+    data: { badge:'data', role:'Data Engineer', desc:'Building ETL pipelines, optimizing SQL databases, and developing data extraction & validation workflows. Experience with GCP, Power BI, Pandas, and ML pipeline support.' },
+    genai: { badge:'genai', role:'GenAI / ML Engineer', desc:'Developing data pipelines and ML workflows with Python, exploring RAG pipelines, LLM integration, and prompt engineering. Strong backend API skills via FastAPI/Flask.' },
+    research: { badge:'research', role:'Researcher — Quantum Cryptography', desc:'Published work on BB84 Quantum Key Distribution simulation and analysis. Python-based modeling of quantum state preparation, noise channels, eavesdropping attacks, and GPU acceleration via CuPy.' }
+  };
+
+  let activeProfile = 'qa';
+
+  function switchProfile(profile) {
+    activeProfile = profile;
+    const d = profileData[profile];
+    // hero badge
+    const badge = document.getElementById('role-badge');
+    badge.className = 'role-badge ' + d.badge;
+    document.getElementById('role-text').textContent = d.role;
+    document.getElementById('hero-desc').textContent = d.desc;
+    // skills
+    document.querySelectorAll('#skills .profile-panel').forEach(p => p.classList.remove('active'));
+    const sp = document.getElementById('skills-' + profile);
+    if(sp) sp.classList.add('active');
+    // experience
+    document.querySelectorAll('.exp-bullets-wrap').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('#exp1-'+profile+', #exp2-'+profile).forEach(el => el.classList.add('active'));
+    // nav btns
+    document.querySelectorAll('.profile-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector('[data-profile="'+profile+'"]').classList.add('active');
+    // re-trigger reveals for newly shown cards
+    document.querySelectorAll('.reveal').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if(rect.top < window.innerHeight) el.classList.add('visible');
+    });
+  }
+
+  document.querySelectorAll('.profile-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchProfile(btn.dataset.profile));
+  });
+
+  // SCROLL REVEAL
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ACTIVE NAV
+  const sections = document.querySelectorAll('section[id], div[id="hero"]');
+  const navLinks = document.querySelectorAll('nav ul a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if(pageYOffset >= s.offsetTop - 120) current = s.getAttribute('id'); });
+    navLinks.forEach(l => { l.style.color=''; if(l.getAttribute('href')==='#'+current) l.style.color='var(--green)'; });
+  });
+</script>
+</body>
+</html>
